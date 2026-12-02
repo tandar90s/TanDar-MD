@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>TANDAR MD — WhatsApp Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">ϟ</span><span>TANDAR <b>MD</b></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav id="nav">
+      <a href="#connect">Connect</a><a href="#how">How it works</a><a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill"><span>✦</span> TANDAR MD · WHATSAPP BOT PLATFORM</div>
+      <h1>Connect Your WhatsApp<br><em>Bot</em></h1>
+      <p class="hero-copy">A clean control panel for your WhatsApp Cloud API integration.</p>
+    </section>
+
+    <section class="panel" id="connect">
+      <div class="panel-head">
+        <div class="icon-box">⌁</div>
+        <div><h2>WhatsApp Control Panel</h2><p>Connect through Meta's official WhatsApp Business Platform.</p></div>
+      </div>
+
+      <div class="steps">
+        <div class="step active"><span>01</span><small>Setup</small></div>
+        <div class="step-line"></div>
+        <div class="step"><span>02</span><small>Test</small></div>
+        <div class="step-line"></div>
+        <div class="step"><span>03</span><small>Ready</small></div>
+      </div>
+
+      <div class="notice"><b>Official API connection</b><br>This starter uses Meta's Cloud API. It does not generate WhatsApp companion-device pairing codes. Add your API credentials to the server's <code>.env</code> file.</div>
+
+      <div class="status-row">
+        <div><span class="status-dot" id="statusDot"></span><b id="statusText">Checking server…</b><small id="statusSub">Connection status</small></div>
+        <button class="outline-btn" id="refreshBtn">Refresh status ↻</button>
+      </div>
+
+      <form id="sendForm">
+        <label for="to">Test recipient number <span>Include country code</span></label>
+        <input id="to" name="to" type="tel" placeholder="e.g. 923001234567" autocomplete="tel" required>
+        <label for="message">Test message</label>
+        <textarea id="message" name="message" rows="3" maxlength="1000">Hello! This is a test message from TANDAR MD.</textarea>
+        <button class="primary-btn" id="sendBtn" type="submit">Send Test Message <span>➜</span></button>
+        <p class="form-result" id="result" role="status"></p>
+      </form>
+      <div class="footnote">Your access token stays on the server. Never paste API tokens into this webpage.</div>
+    </section>
+
+    <section class="how" id="how">
+      <h2>How It Works</h2>
+      <p>Get your official WhatsApp Cloud API credentials and connect your bot in a few steps.</p>
+      <div class="cards">
+        <article><span>01</span><h3>Create an app</h3><p>Create a Meta developer app and add the WhatsApp product.</p></article>
+        <article><span>02</span><h3>Configure server</h3><p>Put your Phone Number ID, access token and verify token in the server environment.</p></article>
+        <article><span>03</span><h3>Set webhook</h3><p>Use your deployed site's <code>/webhook</code> endpoint in your Meta app settings.</p></article>
+        <article><span>04</span><h3>Send a test</h3><p>Enter an opted-in test recipient and send a message from this dashboard.</p></article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Built for simple bot management.</h2>
+      <p>TANDAR MD is a starter dashboard. Add your own approved message flows and webhook logic in the backend.</p>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> TANDAR MD <span>•</span> WhatsApp Bot Dashboard</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
